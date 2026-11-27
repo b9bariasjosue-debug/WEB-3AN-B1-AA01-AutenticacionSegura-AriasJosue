@@ -1,0 +1,34 @@
+@model RegistroModelo
+@{
+    ViewData["Title"] = "Crear cuenta";
+}
+<section class="autenticacion autenticacion-registro">
+    <div class="panel-identidad">
+        <div class="marca-grande"><span>AW</span><div>AUTOS <b>WEB</b><small>CUENTA DE CLIENTE</small></div></div>
+        <div class="mensaje-identidad">
+            <span class="ceja">ÚNETE A AUTOS WEB</span>
+            <h1>Comienza con<br /><em>tu cuenta.</em></h1>
+            <p>Registra tus datos para acceder de forma segura a tu espacio personal.</p>
+            <div class="linea-decorativa"></div>
+            <small>REGISTRO PÚBLICO · ROL CLIENTE</small>
+        </div>
+        <div class="texto-fondo">AUTOS WEB</div>
+    </div>
+    <div class="panel-formulario">
+        <div class="formulario-ancho formulario-registro">
+            <span class="ceja ceja-vino">REGISTRO DE CLIENTE</span>
+            <h2>Crear cuenta</h2>
+            <p class="descripcion-formulario">Completa tus datos para registrarte.</p>
+            <form asp-action="Registro" method="post" class="formulario">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="resumen-validacion"></div>
+                <div class="grupo-campo"><label asp-for="NombreCompleto">Nombre completo</label><input asp-for="NombreCompleto" class="campo" placeholder="Ej. Juan Pérez" autocomplete="name" /><span asp-validation-for="NombreCompleto" class="mensaje-validacion"></span></div>
+                <div class="grupo-campo"><label asp-for="Correo">Correo electrónico</label><input asp-for="Correo" class="campo" placeholder="nombre@correo.com" autocomplete="email" /><span asp-validation-for="Correo" class="mensaje-validacion"></span></div>
+                <div class="grupo-campo"><label asp-for="Contrasena">Contraseña</label><div class="campo-con-boton"><input asp-for="Contrasena" type="password" class="campo" placeholder="Mínimo 8 caracteres" autocomplete="new-password" /><button class="boton-ver" type="button" data-mostrar="Contrasena">Mostrar</button></div><span asp-validation-for="Contrasena" class="mensaje-validacion"></span></div>
+                <div class="grupo-campo"><label asp-for="ConfirmarContrasena">Confirmar contraseña</label><div class="campo-con-boton"><input asp-for="ConfirmarContrasena" type="password" class="campo" placeholder="Repite la contraseña" autocomplete="new-password" /><button class="boton-ver" type="button" data-mostrar="ConfirmarContrasena">Mostrar</button></div><span asp-validation-for="ConfirmarContrasena" class="mensaje-validacion"></span></div>
+                <button type="submit" class="boton boton-principal boton-grande">CREAR MI CUENTA</button>
+                <a asp-action="Login" class="boton boton-claro boton-grande">YA TENGO CUENTA · INICIAR SESIÓN</a>
+            </form>
+        </div>
+    </div>
+</section>

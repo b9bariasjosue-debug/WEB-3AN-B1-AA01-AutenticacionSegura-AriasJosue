@@ -1,0 +1,5 @@
+@model ResumenAdminModelo
+@{ ViewData["Title"] = "Panel de administración"; }
+<section class="encabezado-pagina"><span class="ceja ceja-vino">CENTRO DE CONTROL</span><h1>Panel de administración</h1><p>Resumen de cuentas registradas en AUTOS WEB.</p></section>
+<div class="metricas"><article class="metrica"><span>USUARIOS REGISTRADOS</span><strong>@Model.TotalUsuarios</strong></article><article class="metrica"><span>CUENTAS ACTIVAS</span><strong>@Model.UsuariosActivos</strong></article><article class="metrica"><span>CUENTAS DESACTIVADAS</span><strong>@Model.UsuariosDesactivados</strong></article></div>
+<section class="panel-accion"><div><span class="ceja ceja-vino">ADMINISTRACIÓN DE IDENTIDAD</span><h2>Gestión de usuarios</h2><p>Consulta las cuentas, cambia su rol y habilita o deshabilita el acceso.</p></div><a asp-action="Usuarios" class="boton boton-principal">ADMINISTRAR USUARIOS</a></section>

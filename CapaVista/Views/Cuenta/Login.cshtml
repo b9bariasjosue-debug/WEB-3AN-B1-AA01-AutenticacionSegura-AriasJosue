@@ -1,0 +1,54 @@
+@model LoginModelo
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+<section class="autenticacion">
+    <div class="panel-identidad">
+        <div class="marca-grande"><span>AW</span><div>AUTOS <b>WEB</b><small>ACCESO SEGURO</small></div></div>
+        <div class="mensaje-identidad">
+            <span class="ceja">PLATAFORMA DE IDENTIDAD AUTOMOTRIZ</span>
+            <h1>Tu cuenta.<br /><em>Tu seguridad.</em></h1>
+            <p>Un acceso confiable para gestionar tu información dentro de AUTOS WEB.</p>
+            <div class="linea-decorativa"></div>
+            <small>CONTROL DE ACCESO · PRIVACIDAD · CONFIANZA</small>
+        </div>
+        <div class="texto-fondo">AUTOS WEB</div>
+    </div>
+
+    <div class="panel-formulario">
+        <div class="formulario-ancho">
+            <span class="ceja ceja-vino">BIENVENIDO DE NUEVO</span>
+            <h2>Iniciar sesión</h2>
+            <p class="descripcion-formulario">Ingresa tus credenciales para acceder a tu cuenta.</p>
+
+            <form asp-action="Login" method="post" class="formulario" autocomplete="on">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="resumen-validacion"></div>
+
+                <div class="grupo-campo">
+                    <label asp-for="Correo">Correo electrónico</label>
+                    <input asp-for="Correo" class="campo" placeholder="nombre@correo.com" autocomplete="username" />
+                    <span asp-validation-for="Correo" class="mensaje-validacion"></span>
+                </div>
+
+                <div class="grupo-campo">
+                    <label asp-for="Contrasena">Contraseña</label>
+                    <div class="campo-con-boton">
+                        <input asp-for="Contrasena" type="password" class="campo" placeholder="Escribe tu contraseña" autocomplete="current-password" />
+                        <button class="boton-ver" type="button" data-mostrar="Contrasena" aria-label="Mostrar u ocultar contraseña">Mostrar</button>
+                    </div>
+                    <span asp-validation-for="Contrasena" class="mensaje-validacion"></span>
+                </div>
+
+                <div class="opciones-formulario">
+                    <label class="opcion-check"><input asp-for="Recordarme" /> <span>Recordarme</span></label>
+                    <a asp-action="Recuperar">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="boton boton-principal boton-grande">INGRESAR A MI CUENTA</button>
+                <div class="separador"><span>¿AÚN NO TIENES CUENTA?</span></div>
+                <a asp-action="Registro" class="boton boton-secundario boton-grande">CREAR CUENTA DE CLIENTE</a>
+            </form>
+        </div>
+    </div>
+</section>

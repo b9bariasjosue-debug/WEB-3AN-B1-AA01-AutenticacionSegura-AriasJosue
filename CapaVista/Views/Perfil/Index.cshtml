@@ -1,0 +1,4 @@
+@model PerfilModelo
+@{ ViewData["Title"] = "Mi perfil"; }
+<section class="encabezado-pagina"><span class="ceja ceja-vino">INFORMACIÓN PERSONAL</span><h1>Mi perfil</h1><p>Esta información corresponde únicamente a tu cuenta.</p></section>
+<section class="tarjeta-perfil"><div class="avatar-perfil">@Model.NombreCompleto.Substring(0, 1).ToUpperInvariant()</div><div class="datos-perfil"><div><span>Nombre completo</span><strong>@Model.NombreCompleto</strong></div><div><span>Correo electrónico</span><strong>@Model.Correo</strong></div><div><span>Fecha de registro</span><strong>@Model.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy")</strong></div><div><span>Estado de cuenta</span><strong>@(Model.Activo ? "Activa" : "Desactivada")</strong></div></div><a asp-action="CambiarContrasena" class="boton boton-principal">CAMBIAR CONTRASEÑA</a></section>

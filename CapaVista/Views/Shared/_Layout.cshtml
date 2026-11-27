@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#160d11" />
+    <title>@ViewData["Title"] - AUTOS WEB</title>
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<body class="@(User.Identity?.IsAuthenticated == true ? "sitio-autenticado" : "sitio-publico")">
+    <header class="barra-superior">
+        <a class="marca" asp-controller="Cuenta" asp-action="Login" aria-label="AUTOS WEB inicio">
+            <span class="marca-simbolo">AW</span>
+            <span class="marca-texto">AUTOS <b>WEB</b><small>IDENTIDAD Y SEGURIDAD</small></span>
+        </a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <nav class="navegacion">
+                @if (User.IsInRole("Administrador"))
+                {
+                    <a asp-controller="Administrador" asp-action="Index">Panel</a>
+                    <a asp-controller="Administrador" asp-action="Usuarios">Usuarios</a>
+                    <a asp-controller="Inicio" asp-action="Index">Mi espacio</a>
+                }
+                else
+                {
+                    <a asp-controller="Inicio" asp-action="Index">Mi espacio</a>
+                }
+                <a asp-controller="Perfil" asp-action="Index">Mi perfil</a>
+                <form asp-controller="Cuenta" asp-action="CerrarSesion" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="enlace-salir">Cerrar sesión</button>
+                </form>
+            </nav>
+        }
+    </header>
+
+    <main class="contenedor-principal">
+        @if (TempData["Mensaje"] is string mensaje)
+        {
+            <div class="alerta alerta-exito" role="status">@mensaje</div>
+        }
+        @if (TempData["Error"] is string error)
+        {
+            <div class="alerta alerta-error" role="alert">@error</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="pie-pagina">AUTOS WEB · Módulo integral de autenticación y seguridad</footer>
+    <script src="~/js/autosweb.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

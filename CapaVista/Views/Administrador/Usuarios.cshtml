@@ -1,0 +1,17 @@
+@model List<UsuarioAdminModelo>
+@{ ViewData["Title"] = "Gestión de usuarios"; }
+<section class="encabezado-pagina"><span class="ceja ceja-vino">ADMINISTRACIÓN</span><h1>Gestión de usuarios</h1><p>El administrador puede listar usuarios, modificar sus roles y habilitar o deshabilitar cuentas.</p></section>
+<div class="tabla-contenedor"><table class="tabla-usuarios"><thead><tr><th>Usuario</th><th>Correo</th><th>Rol actual</th><th>Estado</th><th>Fecha de registro</th><th>Acciones</th></tr></thead><tbody>
+@foreach (var usuario in Model)
+{
+    <tr>
+        <td><strong>@usuario.NombreCompleto</strong></td>
+        <td>@usuario.Correo</td>
+        <td><form asp-action="CambiarRol" method="post" class="form-accion-tabla">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@usuario.Id"/><select name="rol" class="select-tabla"><option value="Cliente" selected="@(usuario.Rol == "Cliente")">Cliente</option><option value="Administrador" selected="@(usuario.Rol == "Administrador")">Administrador</option></select><button type="submit" class="boton boton-tabla boton-secundario">Guardar rol</button></form></td>
+        <td><span class="estado-pill @(usuario.Activo ? "estado-activo" : "estado-inactivo")">@(usuario.Activo ? "Activa" : "Desactivada")</span></td>
+        <td>@usuario.FechaRegistro.ToLocalTime().ToString("dd/MM/yyyy")</td>
+        <td><form asp-action="CambiarEstado" method="post">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@usuario.Id"/><button type="submit" class="boton boton-tabla @(usuario.Activo ? "boton-peligro" : "boton-principal")">@(usuario.Activo ? "Deshabilitar" : "Habilitar")</button></form></td>
+    </tr>
+}
+</tbody></table></div>
+<p class="nota-tabla">Por seguridad, no se permite modificar el propio rol o desactivar la propia cuenta. Siempre debe permanecer al menos un administrador activo.</p>

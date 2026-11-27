@@ -1,0 +1,23 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+CapaVista/appsettings.Development.json
+CapaVista/secrets.json
+
+# Protección adicional de configuraciones privadas
+**/appsettings.Development.json
+**/secrets.json
+.env
+.env.*
+!.env.example
+
+# Certificados y claves privadas
+*.pfx
+*.p12
+*.key
+
+# Archivos temporales
+*.log
+*.tmp
